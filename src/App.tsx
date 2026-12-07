@@ -1,9 +1,4 @@
-import "./App.css";
-
 function App() {
-  // 이름
-  // 취미
-  // 기술 스택
   return (
     <div className="min-h-screen bg-stone-100 text-stone-800">
       {/* 상단 헤더: 가게 이름과 페이지 제목 */}
