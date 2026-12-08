@@ -30,6 +30,12 @@ function App() {
     });
   }
 
+  // 합계 금액 계산
+  const total = cart.reduce(
+    (sum, item) => sum + item.menu.price * item.quantity,
+    0,
+  );
+
   return (
     <div className="min-h-screen bg-stone-100 text-stone-800">
       {/* 상단 헤더: 가게 이름과 페이지 제목 */}
