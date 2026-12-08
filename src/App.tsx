@@ -28,8 +28,8 @@ function App() {
             ))}
             {/* 
               <MenuCard key=1 menu=menu1 />
-              <MenuCard key=1 menu=menu2 />
-              <MenuCard key=1 menu=menu3 />
+              <MenuCard key=2 menu=menu2 />
+              <MenuCard key=3 menu=menu3 />
             */}
           </section>
         </div>
