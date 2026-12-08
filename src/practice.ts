@@ -44,3 +44,9 @@ console.log(labels);
 
 // {menu:아아, quantity:1}
 // {...item, quantity:2} // {menu:아아, quantity:1, quantiry:2} -> {menu:아아, quantiry:2}
+
+// reduce 문법
+
+const scores = [10, 20, 30];
+
+const scoreSum = scores.reduce((sum, score) => sum + score, 0);
