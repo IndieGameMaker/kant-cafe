@@ -69,11 +69,19 @@ function App() {
         {/* 오른쪽 1칸: 장바구니 */}
         <aside className="h-fit rounded-2xl bg-white p-5 shadow-sm">
           <h2 className="text-lg font-bold">장바구니</h2>
+
+          {/* 비어있을 경우 안내문구 */}
+
           {cart.map((item) => (
             <p key={item.menu.id}>
               {item.menu.name} x {item.quantity}
             </p>
           ))}
+
+          {/* 합계 금액 */}
+          <p className="mt-2 font-bold pt-4 border-t">
+            합계: {total.toLocaleString()}원
+          </p>
         </aside>
       </main>
     </div>
