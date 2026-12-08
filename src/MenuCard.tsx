@@ -29,8 +29,9 @@ export default function MenuCard({ menu }: Props) {
         className="cursor-pointer mt-4 w-full rounded-xl bg-stone-900 p-3 font-semibold text-white hover:bg-stone-700"
         onClick={() => setCount((prev) => prev + 1)}
       >
-        담기 X({count})
+        담기 (x{count})
       </button>
     </article>
   );
 }
+// Math.max
