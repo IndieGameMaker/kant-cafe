@@ -30,11 +30,17 @@ function App() {
     });
   }
 
-  // 합계 금액 계산
-  const total = cart.reduce(
-    (sum, item) => sum + item.menu.price * item.quantity,
-    0,
-  );
+  // 합계 금액 계산 reduce
+  // const total = cart.reduce(
+  //   (sum, item) => sum + item.menu.price * item.quantity,
+  //   0,
+  // );
+
+  // 합계 금액 계산 for
+  let total: number = 0;
+  for (const item of cart) {
+    total = total + item.menu.price * item.quantity;
+  }
 
   return (
     <div className="min-h-screen bg-stone-100 text-stone-800">
@@ -71,7 +77,7 @@ function App() {
           <h2 className="text-lg font-bold">장바구니</h2>
 
           {/* 비어있을 경우 안내문구 */}
-          {cart.length == 0 && <p>장바구니가 비어있습니다.</p>}
+          {cart.length === 0 && <p>장바구니가 비어있습니다.</p>}
           {cart.map((item) => (
             <p key={item.menu.id}>
               {item.menu.name} x {item.quantity}
