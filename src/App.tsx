@@ -71,7 +71,7 @@ function App() {
           <h2 className="text-lg font-bold">장바구니</h2>
 
           {/* 비어있을 경우 안내문구 */}
-
+          {cart.length == 0 && <p>장바구니가 비어있습니다.</p>}
           {cart.map((item) => (
             <p key={item.menu.id}>
               {item.menu.name} x {item.quantity}
