@@ -1,18 +1,15 @@
 // 메뉴 카드 컴포넌트(Component)
 import type { Menu } from "./types";
-// useState Hook 가져오기
-import { useState } from "react";
 
 // 이 컴포넌트가 받는 props 정의
 type Props = {
   // 메뉴 정보
   menu: Menu;
+  // 담기 버튼 클릭하면 App에게 장바구니에 담았다는 것을 알릴 함수
+  onAdd: (menu: Menu) => void;
 };
 
-export default function MenuCard({ menu }: Props) {
-  // const [변수, 변수를 변경하는 함수명] = useState(초기값);
-  const [count, setCount] = useState(0);
-
+export default function MenuCard({ menu, onAdd }: Props) {
   // 카드 디자인
   // JSX(Javascript XML) 문법을 사용할 수 있는 tsx 확장자 일때 사용할 수 있다.
   return (
@@ -27,9 +24,9 @@ export default function MenuCard({ menu }: Props) {
       {/* 장바구니 담기 버튼 */}
       <button
         className="cursor-pointer mt-4 w-full rounded-xl bg-stone-900 p-3 font-semibold text-white hover:bg-stone-700"
-        onClick={() => setCount((prev) => prev + 1)}
+        onClick={() => onAdd(menu)}
       >
-        담기 (x{count})
+        담기
       </button>
     </article>
   );
