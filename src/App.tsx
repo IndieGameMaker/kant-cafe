@@ -1,3 +1,23 @@
+// // 컴포넌트 : 반복되는 로직, 재사용 가능한 용도 (대문자로 시작)
+// function Menu() {
+//   return (
+//     <div>
+//       <h2>아메리카노</h2>
+//       <p>3,000원</p>
+//     </div>
+//   );
+// }
+// // App 컴포넌트
+// export default function App() {
+//   return (
+//     <div>
+//       <Menu />
+//       <Menu />
+//       <Menu />
+//     </div>
+//   );
+// }
+
 import MenuCard from "./MenuCard";
 
 function App() {
