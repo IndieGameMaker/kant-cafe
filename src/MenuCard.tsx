@@ -16,7 +16,7 @@ export default function MenuCard() {
       <h2 className="text-xl font-bold">{name}</h2>
       <p className="mt-2 text-stone-500">3,000원</p>
       {/* 장바구니 담기 버튼 */}
-      <button className="mt-4 w-full rounded-xl bg-stone-900 p-3 font-semibold text-white hover:bg-stone-700">
+      <button className="cursor-pointer mt-4 w-full rounded-xl bg-stone-900 p-3 font-semibold text-white hover:bg-stone-700">
         담기
       </button>
     </article>
