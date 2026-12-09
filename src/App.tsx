@@ -93,7 +93,11 @@ function App() {
     // 화면 갱신 동작 금지
     e.preventDefault();
     // 이름이 입력하지 않았거나, 장바구니(cart)가 비어있는 경우
-    if (!customer.trim() || cart.length === 0) return;
+    // if (!customer.trim() || cart.length === 0) return;
+    if (cart.length === 0) {
+      alert("장바구니가 비었습니다.");
+      return;
+    }
 
     // TODO: 백앤드 서버에 데이터 전송
     // 확인 메시지 출력
@@ -154,6 +158,22 @@ function App() {
           <p className="mt-2 font-bold pt-4 border-t">
             합계: {total.toLocaleString()}원
           </p>
+
+          <form onSubmit={submitOrder}>
+            <input
+              className="border rounded border-stone-500 p-2 flex-1 min-w-0"
+              placeholder="이름"
+              required
+              value={customer}
+              onChange={(e) => setCustomer(e.target.value)}
+            />
+            <button
+              // disabled={cart.length === 0}
+              className="rounded-lg bg-blue-400 px-3 py-2 m-1 disabled:opacity-60"
+            >
+              주문 확인
+            </button>
+          </form>
         </aside>
       </main>
     </div>
@@ -161,3 +181,9 @@ function App() {
 }
 
 export default App;
+
+/**
+ * 1. 이름, 주문하기 버튼 CSS 적용
+ * 2. 장바구니 비어있는 경우 메시지 출력 (팝업)
+ * 3. 주문완료 후 장바구니 비우기
+ */
