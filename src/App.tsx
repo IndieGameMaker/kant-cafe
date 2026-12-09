@@ -99,6 +99,9 @@ function App() {
       return;
     }
 
+    // 장바구니 비우기
+    setCart([]);
+
     // TODO: 백앤드 서버에 데이터 전송
     // 확인 메시지 출력
     alert(`${customer}님, 주문이 완료되었습니다.`);
