@@ -128,6 +128,25 @@ function App() {
     alert(`${customer}님, 주문이 완료되었습니다.`);
   }
 
+  // =======================================
+  // 서버로 부터 메뉴 로딩
+  const [remoteMenus, setRemoteMenus] = useState<Menu[]>([]);
+
+  // 화면 처음 랜더링 될 때 실행
+  useEffect(() => {
+    // 메뉴를 불러오는 로직 : 비동기 함수 (async / await)
+    async function load() {
+      // 파이썬 서버에 menus.json 요청
+      const res = await fetch("/api/menus.json");
+      // 응답 JSON 객체 배열로 변환
+      const data: Menu[] = await res.json();
+      setRemoteMenus(data);
+    }
+
+    // 함수 실행
+    load();
+  }, []);
+
   return (
     <div className="min-h-screen bg-stone-100 text-stone-800">
       {/* 상단 헤더: 가게 이름과 페이지 제목 */}
