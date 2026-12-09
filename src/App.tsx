@@ -97,7 +97,7 @@ function App() {
         <div className="lg:col-span-2">
           {/* 검색창: 입력값을 query 상태에 연결 */}
           <input
-            className="mb-4 border rounded-xl"
+            className="mb-4 border rounded-xl border-stone-300 p-1 w-full"
             placeholder="메뉴 검색"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -106,7 +106,7 @@ function App() {
           {/* 메뉴 카드 목록: 작은 화면 1열, sm(640px~) 2열 */}
           <section className="grid gap-4 sm:grid-cols-2">
             {/* 메뉴 카드 1장 */}
-            {menus.map((menu) => (
+            {filtered.map((menu) => (
               <MenuCard key={menu.id} menu={menu} onAdd={addMenu} />
             ))}
             {/*
