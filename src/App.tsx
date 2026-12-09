@@ -63,16 +63,21 @@ function App() {
   //   0,
   // );
 
-  // 합계 금액 계산 for
-  let total: number = 0;
   // for (const item of cart) {
   //   total = total + item.menu.price * item.quantity;
   // }
 
+  // 합계 금액 계산 for
+  let total: number = 0;
   for (let i: number = 0; i < cart.length; i++) {
     const item: CartItem = cart[i];
     total = total + item.menu.price * item.quantity;
   }
+
+  // 검색어 상태 정의
+  const [query, setQuery] = useState("");
+  // 검색어가 포함된 메뉴만 필터링 처리
+  const filtered = menus.filter((menu) => menu.name.includes(query.trim()));
 
   return (
     <div className="min-h-screen bg-stone-100 text-stone-800">
