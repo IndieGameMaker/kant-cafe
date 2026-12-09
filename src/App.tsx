@@ -5,14 +5,35 @@ import MenuCard from "./MenuCard";
 // 타입 가져오기
 import type { CartItem, Menu } from "./types";
 // Hook 가져오기
-import { useState } from "react";
+import { useState, useEffect } from "react";
 // 폼 제출(Form Submit)용 이벤트 타입
 import type { SubmitEvent } from "react";
+
+const KANT_CART = "kant-cart";
 
 function App() {
   // 장바구니 상태 (처음에 빈 배열)
   // const [T 변수, setMethod] useState<T>(초기값);
-  const [cart, setCart] = useState<CartItem[]>([]);
+  const [cart, setCart] = useState<CartItem[]>(() => {
+    // 로컬 스토리지에서 데이터 로딩
+    const savedCart = localStorage.getItem(KANT_CART);
+    return savedCart ? JSON.parse(savedCart) : [];
+  });
+
+  // 카트의 내용이 변경될 때 마다 특정 작업을 호출
+  // useEffect(함수, [배열]);
+  useEffect(() => {
+    try {
+      // 배열 -> JSON 문자열로 변경 후 저장
+      localStorage.setItem(KANT_CART, JSON.stringify(cart));
+    } catch (error) {
+      // 오류 발생 여부 확인
+      console.warn("저장 실패", error);
+    } finally {
+      // 반드시 정리하고 나가야 하는 로직
+      // 로직2
+    }
+  }, [cart]);
 
   function addMenu(menu: Menu) {
     setCart((prev) => {
