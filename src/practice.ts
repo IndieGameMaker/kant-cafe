@@ -52,7 +52,7 @@ const scores = [10, 20, 30];
 
 const scoreSum = scores.reduce((sum, score) => sum + score, 0);
 
-// filter
+// filter 함수 문법
 const ages = [5, 12, 20, 31];
 const adults = ages.filter((age) => age >= 18);
 console.log(adults);
