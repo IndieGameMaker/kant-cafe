@@ -103,16 +103,27 @@ function App() {
   const [remoteMenus, setRemoteMenus] = useState<Menu[]>([]);
   // 로딩 진행 상태
   const [loading, setLoading] = useState(true);
+  // 오류 메시지 상태
+  const [error, setError] = useState("");
 
   // 화면 처음 랜더링 될 때 실행
   useEffect(() => {
     // 메뉴를 불러오는 로직 : 비동기 함수 (async / await)
     async function load() {
-      // 파이썬 서버에 menus.json 요청
-      const res = await fetch("/api/menus.json", { cache: "no-store" });
-      // 응답 JSON 객체 배열로 변환
-      const data: Menu[] = await res.json();
-      setRemoteMenus(data);
+      try {
+        // 파이썬 서버에 menus.json 요청
+        const res = await fetch("/api/menus.json", { cache: "no-store" });
+        // 응답 코드 코드 200이 아닌지 확인
+        if (!res.ok) throw new Error(`메뉴 요청 실패 (${res.status})`);
+        // 응답 JSON 객체 배열로 변환
+        const data: Menu[] = await res.json();
+        setRemoteMenus(data);
+      } catch (e) {
+        // 오류 메시지 출력
+        setError(e instanceof Error ? e.message : "알 수 없는 오류");
+      } finally {
+        setLoading(false);
+      }
     }
 
     // 함수 실행
@@ -174,6 +185,10 @@ function App() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
+
+          {/* 데이터 로딩 여부 표시 */}
+          {loading && <p>불러오는 중 ...</p>}
+          {error && <p>{error}</p>}
 
           {/* 메뉴 카드 목록: 작은 화면 1열, sm(640px~) 2열 */}
           <section className="grid gap-4 sm:grid-cols-2">
