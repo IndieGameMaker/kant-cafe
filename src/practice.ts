@@ -63,3 +63,6 @@ const menuList = [
   { name: "카페모카", price: 4000 },
   { name: "자몽티", price: 4500 },
 ];
+
+const search = menuList.filter((m) => m.name.includes("아이스크림"));
+console.log(search.map((m) => m.name));
