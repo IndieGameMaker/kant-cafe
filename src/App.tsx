@@ -95,6 +95,14 @@ function App() {
       <main className="mx-auto grid max-w-5xl gap-6 p-6 lg:grid-cols-3">
         {/* 왼쪽 2칸: 메뉴 영역 (검색창·로딩 문구는 나중에 section 위에 들어옵니다) */}
         <div className="lg:col-span-2">
+          {/* 검색창: 입력값을 query 상태에 연결 */}
+          <input
+            className="mb-4 border rounded-xl"
+            placeholder="메뉴 검색"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+
           {/* 메뉴 카드 목록: 작은 화면 1열, sm(640px~) 2열 */}
           <section className="grid gap-4 sm:grid-cols-2">
             {/* 메뉴 카드 1장 */}
