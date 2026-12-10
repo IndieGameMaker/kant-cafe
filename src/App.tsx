@@ -8,7 +8,7 @@ import type { Menu } from "./lib/cafeTypes";
 // 커스텀 Hook
 import { useCart } from "./hooks/useCart";
 import { menus } from "./data/menus";
-import { ContextExample } from "./components/ContextExample";
+import { ContextExample } from "./components/CustomerInfo";
 
 function App() {
   const { cart, addMenu, total, clearCart } = useCart();
@@ -80,7 +80,6 @@ function App() {
 
   return (
     <div className="min-h-screen bg-stone-100 text-stone-800">
-      <ContextExample />
       {/* 상단 헤더: 가게 이름과 페이지 제목 */}
       <header className="bg-stone-900 px-6 py-5 text-white">
         <div className="mx-auto max-w-5xl">
