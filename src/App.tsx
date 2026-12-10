@@ -7,6 +7,7 @@ import MenuCard from "./components/MenuCard";
 import type { Menu } from "./lib/cafeTypes";
 // 커스텀 Hook
 import { useCart } from "./hooks/useCart";
+import { menus } from "./data/menus";
 
 function App() {
   const { cart, addMenu, total, clearCart } = useCart();
@@ -32,6 +33,7 @@ function App() {
         const data: Menu[] = await res.json();
         setRemoteMenus(data);
       } catch (e) {
+        setRemoteMenus(menus);
         // 오류 메시지 출력
         setError(e instanceof Error ? e.message : "알 수 없는 오류");
       } finally {
