@@ -2,9 +2,9 @@ import { useState, useEffect } from "react";
 // 폼 제출(Form Submit)용 이벤트 타입
 import type { SubmitEvent } from "react";
 // 메뉴 카드 컴포넌트
-import MenuCard from "./MenuCard";
+import MenuCard from "./components/MenuCard";
 // 타입 가져오기
-import type { Menu } from "./types";
+import type { Menu } from "./lib/cafeTypes";
 // 커스텀 Hook
 import { useCart } from "./hooks/useCart";
 

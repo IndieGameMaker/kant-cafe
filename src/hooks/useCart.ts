@@ -1,6 +1,6 @@
 // useState, useEffect
 import { useState, useEffect } from "react";
-import type { CartItem, Menu } from "../types";
+import type { CartItem, Menu } from "../lib/cafeTypes";
 
 // 장바구니 로딩
 const KANT_CART: string = "kant-cart";
