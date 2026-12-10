@@ -33,6 +33,14 @@ function App() {
         const data: Menu[] = await res.json();
         setRemoteMenus(data);
       } catch (e) {
+        // fetch 실패시 로컬 JSON 파일로 대체
+        // public 폴더에 있는 메뉴 JSON 파일을 가져오기
+        // public 폴더는 빌드 시 그대로 복사되므로, /public/menus.json 경로로 접근 가능
+        // 또는, fetch("/menus.json") 로 접근 가능
+        const localDB = await fetch("/menus.json");
+        const localData: Menu[] = await localDB.json();
+        setRemoteMenus(localData);
+
         // 오류 메시지 출력
         setError(e instanceof Error ? e.message : "알 수 없는 오류");
       } finally {

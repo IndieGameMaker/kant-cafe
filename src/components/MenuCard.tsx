@@ -1,6 +1,5 @@
 // 메뉴 카드 컴포넌트(Component)
 
-import { useToggle } from "../hooks/useToggle";
 import type { Menu } from "../lib/cafeTypes";
 
 // 이 컴포넌트가 받는 props 정의
