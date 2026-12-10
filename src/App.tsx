@@ -1,78 +1,15 @@
-// 메뉴 데이터 가져오기
-import { menus } from "./data";
-// 메뉴 카드 컴포넌트
-import MenuCard from "./MenuCard";
-// 타입 가져오기
-import type { CartItem, Menu } from "./types";
-// Hook 가져오기
 import { useState, useEffect } from "react";
 // 폼 제출(Form Submit)용 이벤트 타입
 import type { SubmitEvent } from "react";
-
-const KANT_CART = "kant-cart";
+// 메뉴 카드 컴포넌트
+import MenuCard from "./MenuCard";
+// 타입 가져오기
+import type { Menu } from "./types";
+// 커스텀 Hook
+import { useCart } from "./hooks/useCart";
 
 function App() {
-  // 장바구니 상태 (처음에 빈 배열)
-  // const [T 변수, setMethod] useState<T>(초기값);
-  const [cart, setCart] = useState<CartItem[]>(() => {
-    // 로컬 스토리지에서 데이터 로딩
-    const savedCart = localStorage.getItem(KANT_CART);
-    return savedCart ? JSON.parse(savedCart) : [];
-  });
-
-  // 카트의 내용이 변경될 때 마다 특정 작업을 호출
-  // useEffect(함수, [배열]);
-  useEffect(() => {
-    try {
-      // 배열 -> JSON 문자열로 변경 후 저장
-      localStorage.setItem(KANT_CART, JSON.stringify(cart));
-    } catch (error) {
-      // 오류 발생 여부 확인
-      console.warn("저장 실패", error);
-    } finally {
-      // 반드시 정리하고 나가야 하는 로직
-      // 로직2
-    }
-  }, [cart]);
-
-  function addMenu(menu: Menu) {
-    setCart((prev) => {
-      // 결괏값을 저장할 별도의 배열 선언 (prev 건드리지 않는다.)
-      const next: CartItem[] = [];
-      // 이미 담긴 메뉴인지 여부
-      let found = false;
-
-      // 기존 장바구니에서 하나씩 꺼내서 새 배열에 옮김
-      for (const item of prev) {
-        if (item.menu.id === menu.id) {
-          // 같은 메뉴인 경우 quantity +1
-          next.push({ menu: item.menu, quantity: item.quantity + 1 });
-          found = true;
-        } else {
-          // 다른 메뉴일 경우 배열에 추가
-          next.push(item);
-        }
-      }
-      // for 끝까지 순회한 후 검색값이 없으면 found === false
-      if (!found) {
-        next.push({ menu: menu, quantity: 1 });
-      }
-
-      return next;
-    });
-  }
-
-  // for (const item of cart) {
-  //   total = total + item.menu.price * item.quantity;
-  // }
-
-  // ===========================================
-  // 합계 금액 계산 for
-  let total: number = 0;
-  for (let i: number = 0; i < cart.length; i++) {
-    const item: CartItem = cart[i];
-    total = total + item.menu.price * item.quantity;
-  }
+  const { cart, addMenu, total, clearCart } = useCart();
 
   // =======================================
   // 서버로 부터 메뉴 로딩
