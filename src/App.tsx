@@ -8,7 +8,7 @@ import type { Menu } from "./lib/cafeTypes";
 // 커스텀 Hook
 import { useCart } from "./hooks/useCart";
 import { menus } from "./data/menus";
-import { ContextExample } from "./components/CustomerInfo";
+import { CustomerInfo } from "./components/CustomerInfo";
 
 function App() {
   const { cart, addMenu, total, clearCart } = useCart();
@@ -87,6 +87,9 @@ function App() {
             KANT CAFE
           </p>
           <h1 className="text-2xl font-bold">오늘의 메뉴</h1>
+        </div>
+        <div>
+          <CustomerInfo />
         </div>
       </header>
 
