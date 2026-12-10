@@ -68,7 +68,7 @@ function App() {
     }
 
     // 장바구니 비우기
-    setCart([]);
+    clearCart;
 
     // TODO: 백앤드 서버에 데이터 전송
     // 확인 메시지 출력
@@ -106,14 +106,9 @@ function App() {
           {/* 메뉴 카드 목록: 작은 화면 1열, sm(640px~) 2열 */}
           <section className="grid gap-4 sm:grid-cols-2">
             {/* 메뉴 카드 1장 */}
-            {filtered.map((menu) => (
-              <MenuCard key={menu.id} menu={menu} onAdd={addMenu} />
+            {filtered.map((menu, i) => (
+              <MenuCard key={i} menu={menu} onAdd={addMenu} />
             ))}
-            {/*
-              <MenuCard key=1 menu=menu1 />
-              <MenuCard key=2 menu=menu2 />
-              <MenuCard key=3 menu=menu3 />
-            */}
           </section>
         </div>
 
@@ -133,6 +128,14 @@ function App() {
           <p className="mt-2 font-bold pt-4 border-t">
             합계: {total.toLocaleString()}원
           </p>
+          {/* 장바구니 비우기 */}
+          <button
+            onClick={clearCart}
+            disabled={cart.length === 0}
+            className="cursor-pointer mt-3 text-stone-500 underline disabled:opacity-40"
+          >
+            장바구니 비우기
+          </button>
 
           <form onSubmit={submitOrder}>
             <input
