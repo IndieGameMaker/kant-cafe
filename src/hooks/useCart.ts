@@ -26,4 +26,33 @@ export function useCart() {
   }, [cart]);
 
   // 메뉴 추가 기능
+  // 메뉴 담기 : 이전에 담기 메뉴가 있으면 수량 +1, 없으면 새로 추가
+  function addMenu(menu: Menu) {
+    setCart((prev) => {
+      // 이전에 담긴 메뉴가 있는지 확인
+      const exists = prev.some((item) => item.menu.id === menu.id);
+      if (exists) {
+        return prev.map((item) =>
+          item.menu.id === menu.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item,
+        );
+      }
+      // 처음 담은 메뉴
+      return [...prev, { menu, quantity: 1 }];
+    });
+  }
+
+  // 장바구니 비우기
+  function clearCart() {
+    setCart([]); // 빈 배열로 교체
+  }
+
+  // 합계 금액 계산 reduce
+  const total = cart.reduce(
+    (sum, item) => sum + item.menu.price * item.quantity,
+    0,
+  );
+
+  return { cart, addMenu, total, clearCart };
 }
